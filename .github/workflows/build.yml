@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+
+permissions:
+  contents: read
+
 jobs:
   macos:
     runs-on: macos-14
