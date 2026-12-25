@@ -1,0 +1,46 @@
+name: Build desktop apps
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build macOS app
+        run: chmod +x build_macos.command && ./build_macos.command
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MP-SIEM-Exporter-macOS
+          path: dist/MP-SIEM-Exporter-macOS.zip
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Windows app
+        shell: pwsh
+        run: ./build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MP-SIEM-Exporter-Windows
+          path: dist/MP-SIEM-Exporter-Windows.zip
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Linux app
+        run: chmod +x build_linux.sh && ./build_linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MP-SIEM-Exporter-Linux
+          path: dist/MP-SIEM-Exporter-Linux.zip
