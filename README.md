@@ -1,6 +1,6 @@
-# MP SIEM Exporter — Midnight Blue
+# MP SIEM Exporter
 
-Локальное кроссплатформенное приложение для подключения к **MP SIEM Core** через `mpsiemlib` EventsAPI, выполнения PDQL-запросов, выгрузки и обработки событий. Прямое подключение к Elasticsearch не требуется.
+Локальное приложение для подключения к **MP SIEM Core** через `mpsiemlib` EventsAPI, выполнения PDQL-запросов, выгрузки и обработки событий. Прямое подключение к Elasticsearch не требуется.
 
 ## Содержание
 
